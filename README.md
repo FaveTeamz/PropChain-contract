@@ -248,16 +248,90 @@ PropChain-contract/
 
 ## 🤝 Contributing
 
-We welcome contributions! Please read our [Contributing Guide](./CONTRIBUTING.md) to get started.
+We welcome contributions from the community. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for the full process. The quick-start steps below will get you oriented.
 
-**Quick contribution steps:**
+### How to File an Issue
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Run tests (`./scripts/test.sh`)
-4. Commit your changes (`git commit -m 'Add amazing feature'`)
-5. Push to the branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
+Open a new issue at [GitHub Issues](https://github.com/MettaChain/PropChain-contract/issues) and choose the appropriate label:
+
+| Label | When to use |
+|---|---|
+| `bug` | Something is broken or behaves incorrectly |
+| `enhancement` | A new feature or improvement request |
+| `documentation` | Missing or incorrect docs |
+| `question` | General question about usage |
+| `good first issue` | Beginner-friendly tasks |
+
+**Bug report format:**
+
+```
+**Describe the bug**
+A clear and concise description of what the bug is.
+
+**Steps to reproduce**
+1. Run `cargo test ...`
+2. Observe error: ...
+
+**Expected behavior**
+What you expected to happen.
+
+**Environment**
+- OS: [e.g. Ubuntu 22.04]
+- Rust version: [e.g. 1.78.0]
+- soroban-sdk version: [e.g. 22.0.10]
+```
+
+**Enhancement request format:**
+
+```
+**Problem / motivation**
+What problem does this solve or what use-case does it enable?
+
+**Proposed solution**
+Describe the change you'd like.
+
+**Alternatives considered**
+Any alternative solutions or features you considered.
+```
+
+### Running the Code Locally
+
+```bash
+# 1. Clone and enter the repo
+git clone https://github.com/MettaChain/PropChain-contract.git
+cd PropChain-contract
+
+# 2. Install Rust (if not already installed)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# 3. Add the WASM target
+rustup target add wasm32-unknown-unknown
+
+# 4. Build all contracts
+cargo build --target wasm32-unknown-unknown --release
+
+# 5. Run unit tests (host-side, no WASM needed)
+cargo test
+
+# 6. Run a specific contract's tests
+cargo test -p subscription
+```
+
+### Contribution Workflow
+
+1. Fork the repository and create a feature branch:
+   ```bash
+   git checkout -b feature/my-feature
+   ```
+2. Make your changes, keeping commits focused and atomic.
+3. Run tests and ensure everything passes:
+   ```bash
+   cargo test
+   ```
+4. Push and open a Pull Request against `main`.
+5. Fill in the PR template — include what changed, why, and how you tested it.
+
+All pull requests are reviewed by a maintainer. Please be patient and respond to feedback promptly.
 
 ## 📄 License
 
